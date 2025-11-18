@@ -1,0 +1,93 @@
+/* Sidebar container */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar links and buttons */
+.sidebar a,
+.sidebar button {
+  text-decoration: none;
+  font-size: 15px;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+  color: #374151;
+  margin-bottom: 0.3rem;
+}
+
+/* Active link styling */
+.sidebar a.active {
+  background-color: #d1fae5;
+  color: #065f46;
+  font-weight: 600;
+}
+
+/* Icon styling */
+.sidebar i {
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+/* Hover effect for links */
+.sidebar a:hover,
+.sidebar button:hover {
+  background-color: #e0f2fe;
+  color: #0c4a6e;
+}
+
+/* Dashboard & User Detail cards */
+.dashboard-card,
+.userdetail-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover,
+.userdetail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Table inside user detail */
+.userdetail-card table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.userdetail-card th,
+.userdetail-card td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.userdetail-card thead {
+  background-color: #f0fdf4;
+}
+
+.userdetail-card tbody tr:hover {
+  background-color: #f0fdf4;
+}
+
+/* Buttons inside user detail */
+.userdetail-card button {
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.userdetail-card button:hover {
+  transform: scale(1.1);
+}

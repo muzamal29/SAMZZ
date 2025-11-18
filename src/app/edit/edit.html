@@ -1,0 +1,127 @@
+<form
+  (ngSubmit)="putData()"
+  class="p-fluid p-4 bg-transparent border-none shadow-none w-full"
+>
+  <!-- First Name & Last Name -->
+  <div class="grid">
+    <div class="col-12 md:col-6">
+      <div class="field">
+        <label for="firstname" class="font-medium text-900 mb-2 block"
+          >First Name</label
+        >
+        <input
+          id="firstname"
+          type="text"
+          pInputText
+          [(ngModel)]="student.firstname"
+          name="firstname"
+          placeholder="Enter first name"
+          required
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <div class="field">
+        <label for="lastname" class="font-medium text-900 mb-2 block"
+          >Last Name</label
+        >
+        <input
+          id="lastname"
+          type="text"
+          pInputText
+          [(ngModel)]="student.lastname"
+          name="lastname"
+          placeholder="Enter last name"
+          required
+          class="w-full"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Date of Birth -->
+  <div class="field">
+    <label for="dob" class="font-medium text-900 mb-2 block">Date of Birth</label>
+    <input
+      id="dob"
+      type="date"
+      [(ngModel)]="student.dob"
+      name="dob"
+      required
+      class="w-full border-round-lg p-2 border-1 border-gray-300"
+    />
+  </div>
+
+  <!-- Gender -->
+  <div class="field">
+    <label class="font-medium text-900 mb-2 block">Gender</label>
+    <div class="flex flex-wrap gap-5">
+      <div
+        *ngFor="let g of ['Male', 'Female', 'Other']"
+        class="flex align-items-center gap-2"
+      >
+        <p-radioButton
+          name="gender"
+          [value]="g"
+          [(ngModel)]="student.gender"
+          [inputId]="g.toLowerCase()"
+        ></p-radioButton>
+        <label [for]="g.toLowerCase()" class="cursor-pointer">{{ g }}</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subjects -->
+  <div class="field">
+    <label class="font-medium text-900 mb-2 block">Subjects</label>
+    <div class="flex flex-wrap gap-5">
+      <div
+        *ngFor="let sub of ['Math', 'Science', 'English']"
+        class="flex align-items-center gap-2"
+      >
+        <p-checkbox
+          name="subjects"
+          [value]="sub"
+          [(ngModel)]="student.subjects"
+          [inputId]="sub.toLowerCase()"
+        ></p-checkbox>
+        <label [for]="sub.toLowerCase()" class="cursor-pointer">{{ sub }}</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments -->
+  <div class="field">
+    <label for="comments" class="font-medium text-900 mb-2 block">Comments</label>
+    <textarea
+      id="comments"
+      pInputTextarea
+      [(ngModel)]="student.comments"
+      name="comments"
+      rows="4"
+      placeholder="Add remarks or notes..."
+      class="w-full border-round-lg"
+    ></textarea>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex justify-content-end gap-3 mt-5">
+    <button
+      pButton
+      label="Cancel"
+      icon="pi pi-times"
+      class="p-button-outlined p-button-secondary"
+      type="button"
+      (click)="cancel.emit()"
+    ></button>
+    <button
+      pButton
+      label="Update"
+      icon="pi pi-save"
+      class="p-button-success"
+      type="submit"
+    ></button>
+  </div>
+</form>

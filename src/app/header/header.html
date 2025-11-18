@@ -1,0 +1,23 @@
+<p-menubar class="custom-menubar">
+  <ng-template pTemplate="start">
+    <div class="menu-left">
+      <img 
+        src="assets/download.png" 
+        alt="Student Portal Logo"
+        class="logo"
+      />
+      <span class="portal-title">Student Portal</span>
+    </div>
+  </ng-template>
+
+  <ng-template pTemplate="end">
+    <button
+      pButton
+      label="Logout"
+      icon="pi pi-sign-out"
+      iconPos="right"
+      class="p-button-danger p-button-rounded p-button-lg logout-btn"
+      (click)="logout()"
+    >logout</button>
+  </ng-template>
+</p-menubar>

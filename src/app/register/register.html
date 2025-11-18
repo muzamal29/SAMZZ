@@ -1,0 +1,90 @@
+<div class="flex justify-content-center align-items-center register-bg">
+  <div class="register-card p-5 shadow-4 w-full sm:w-8 md:w-6 lg:w-4">
+    <!-- Heading -->
+    <h2 class="text-center mb-1 font-bold">Register</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="p-fluid">
+      
+      <!-- Name -->
+      <div class="field mb-3">
+        <label for="name" class="font-semibold block mb-2">Name</label>
+        <input
+          id="name"
+          type="text"
+          pInputText
+          formControlName="name"
+          placeholder="Enter your name"
+          class="w-full glass-input"
+        />
+        <small
+          *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched"
+          class="p-error"
+        >
+          Name is required
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="field mb-3">
+        <label for="email" class="font-semibold block mb-2">Email</label>
+        <input
+          id="email"
+          type="email"
+          pInputText
+          formControlName="email"
+          placeholder="Enter your email"
+          class="w-full glass-input"
+        />
+        <small
+          *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+          class="p-error"
+        >
+          Valid email is required
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="field mb-4">
+        <label for="password" class="font-semibold block mb-2">Password</label>
+        <input
+          id="password"
+          type="password"
+          pPassword
+          formControlName="password"
+          placeholder="Enter your password"
+          [feedback]="false"
+          class="w-full glass-input"
+        />
+        <small
+          *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+          class="p-error"
+        >
+          Password is required
+        </small>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        pButton
+        type="submit"
+        label="Register"
+        icon="pi pi-user-plus"
+        class="w-full p-button-rounded login-btn"
+        [disabled]="registerForm.invalid"
+      ></button>
+    </form>
+
+    <!-- Messages -->
+    <p *ngIf="successMessage" class="text-green-500 mt-3 text-center">
+      {{ successMessage }}
+    </p>
+    <p *ngIf="errorMessage" class="text-red-500 mt-3 text-center">
+      {{ errorMessage }}
+    </p>
+
+    <p class="text-center mt-4">
+      Already have an account?
+      <a routerLink="/login" class="font-semibold hover:underline text-green-700">Login here</a>
+    </p>
+  </div>
+</div>

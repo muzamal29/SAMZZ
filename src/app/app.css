@@ -1,0 +1,41 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header always on top */
+app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Main container with sidebar + content */
+.main-container {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar stays on left */
+app-sidebar {
+  width: 220px;
+  background-color: #f9fafb;
+  border-right: 1px solid #e2e8f0;
+}
+
+/* Main content area */
+.content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+/* Hide scrollbar completely */
+.hide-scrollbar {
+  overflow: hidden !important;
+}
+

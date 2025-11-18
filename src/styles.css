@@ -1,0 +1,24 @@
+@import "primeicons/primeicons.css";
+@import 'ngx-toastr/toastr';
+.p-tooltip {
+  z-index: 99999 !important;
+}
+/* Success Toast */
+.toast-success {
+  background: linear-gradient(90deg, #4caf50, #2e7d32) !important;
+  color: #fff !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Error Toast */
+.toast-error {
+  background: linear-gradient(90deg, #f44336, #b71c1c) !important;
+  color: #fff !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15) !important;
+}

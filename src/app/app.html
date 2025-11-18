@@ -1,0 +1,19 @@
+<div class="layout">
+  <!-- Top header -->
+  <app-header *ngIf="showNavbar"></app-header>
+
+  <div class="main-container" *ngIf="showNavbar; else authContent">
+    <app-sidebar></app-sidebar>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+
+  <ng-template #authContent>
+    <main class="auth-content">
+      <router-outlet></router-outlet>
+    </main>
+  </ng-template>
+</div>

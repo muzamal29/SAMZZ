@@ -1,0 +1,141 @@
+<div class="card p-5 shadow-4 border-round-2xl bg-white surface-card">
+  <!-- Header -->
+  <div class="flex flex-column md:flex-row justify-content-between align-items-center mb-5 border-bottom-1 surface-border pb-3 gap-3">
+    <h2 class="text-green-700 m-0 font-bold tracking-wide text-xl md:text-2xl">👥 User Management</h2>
+
+    <button
+      pButton
+      label="Add User"
+      icon="pi pi-user-plus"
+      class="p-button-success border-round-md shadow-2 hover:shadow-4 transition-all duration-200"
+      (click)="openAddUserDialog()"
+      pTooltip="Add a new user"
+      tooltipPosition="left"
+    ></button>
+  </div>
+
+  <!-- Table -->
+  <div class="overflow-auto border-round-lg border-1 border-green-100" style="max-height: 60vh;">
+    <table class="w-full border-collapse">
+      <thead class="bg-green-100 text-green-900">
+        <tr>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border w-2rem">#</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Name</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Email</th>
+          <th class="p-3 text-center font-semibold border-bottom-1 surface-border w-10rem">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let user of paginatedUsers; let i = index" class="hover:bg-green-50 transition-duration-200 text-gray-700">
+          <td class="p-3 text-center border-bottom-1 surface-border">
+            {{ (currentPage - 1) * rowsPerPage + i + 1 }}
+          </td>
+          <td class="p-3 border-bottom-1 surface-border font-medium capitalize">{{ user.name | titleCase }}</td>
+          <td class="p-3 border-bottom-1 surface-border">{{ user.email }}</td>
+          <td class="p-3 text-center border-bottom-1 surface-border">
+            <div class="flex justify-content-center gap-2">
+              <button
+                pButton
+                icon="pi pi-pencil"
+                class="p-button-rounded p-button-info p-button-sm shadow-1 hover:shadow-3 transition-all"
+                (click)="onEditUser(user)"
+                pTooltip="Edit User"
+                tooltipPosition="top"
+              ></button>
+
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-danger p-button-sm shadow-1 hover:shadow-3 transition-all"
+                (click)="onDeleteUser(user)"
+                pTooltip="Delete User"
+                tooltipPosition="top"
+              ></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="paginatedUsers.length === 0">
+          <td colspan="4" class="p-4 text-center text-gray-500 italic">No users found.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="flex flex-column md:flex-row justify-content-center align-items-center mt-4 relative pt-3 border-top-1 surface-border gap-3">
+    <div class="text-green-700 font-medium text-sm md:absolute md:left-0">
+      Showing {{ pageTotal }} of {{ totalRecords }} users
+    </div>
+
+    <p-paginator
+      [rows]="rowsPerPage"
+      [totalRecords]="totalRecords"
+      (onPageChange)="onPageChange($event)"
+      class="p-paginator-sm"
+    ></p-paginator>
+  </div>
+</div>
+
+<!-- Edit User Dialog -->
+<p-dialog
+  header="Edit User"
+  [(visible)]="displayEditDialog"
+  [modal]="true"
+  [closable]="true"
+  [dismissableMask]="true"
+  [style]="{ width: '28rem' }"
+  styleClass="border-round-xl shadow-5 surface-overlay"
+>
+  <div class="flex flex-column gap-4 p-4">
+    <div>
+      <label class="font-semibold text-green-700 text-sm mb-2 block">Name</label>
+      <input
+        pInputText
+        [(ngModel)]="selectedUser.name"
+        placeholder="Enter name"
+        class="w-full p-inputtext-sm border-round-md shadow-1 p-2 focus:shadow-3 focus:border-green-400 transition-all duration-200"
+      />
+    </div>
+
+    <div>
+      <label class="font-semibold text-green-700 text-sm mb-2 block">Email</label>
+      <input
+        pInputText
+        [(ngModel)]="selectedUser.email"
+        placeholder="Enter email"
+        class="w-full p-inputtext-sm border-round-md shadow-1 p-2 focus:shadow-3 focus:border-green-400 transition-all duration-200"
+      />
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-content-end gap-3 px-3 pb-3">
+      <button
+        pButton
+        label="Cancel"
+        icon="pi pi-times"
+        class="p-button-outlined p-button-secondary"
+        (click)="displayEditDialog = false"
+      ></button>
+
+      <button
+        pButton
+        label="Save"
+        icon="pi pi-check"
+        class="p-button-success"
+        (click)="saveUserChanges()"
+      ></button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+<!-- Add User Dialog -->
+<app-add-user
+  [visible]="displayAddDialog"
+  (userAdded)="onUserAdded()"
+  (close)="displayAddDialog = false"
+></app-add-user>
+
+<p-confirmDialog></p-confirmDialog>

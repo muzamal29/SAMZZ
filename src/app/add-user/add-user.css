@@ -1,0 +1,17 @@
+::ng-deep .p-dialog .p-dialog-header {
+  background: var(--surface-100);
+  color: var(--primary-800);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--surface-200);
+  padding: 1.25rem 1.5rem;
+}
+
+::ng-deep .p-inputtext:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 1px var(--primary-color);
+}
+
+::ng-deep .p-dialog .p-dialog-content {
+  padding: 1.5rem 1.75rem 0 1.75rem;
+}

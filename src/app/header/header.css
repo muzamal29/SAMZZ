@@ -1,0 +1,58 @@
+/* Menubar */
+.custom-menubar {
+  background: linear-gradient(90deg, #e9f7ef, #d1f2eb);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+  border: none;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+}
+
+/* Logo and title */
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #2e7d32;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(46, 125, 50, 0.4);
+}
+
+.portal-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1b5e20;
+  letter-spacing: 1px;
+}
+
+/* Logout button */
+.logout-btn {
+  min-width: 120px;          
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.logout-btn:hover {
+  background-color: #b71c1c; /* darker red */
+  box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}

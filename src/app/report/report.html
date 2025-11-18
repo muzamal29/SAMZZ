@@ -1,0 +1,32 @@
+<p-dialog
+  header="Student Report"
+  [(visible)]="visible"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '600px' }"
+>
+  <div *ngIf="student">
+    <h3>{{ student.firstname | titlecase }} {{ student.lastname | titlecase }}</h3>
+    <p><strong>DOB:</strong> {{ student.dob | date }}</p>
+    <p><strong>Gender:</strong> {{ student.gender }}</p>
+    <p><strong>Subjects:</strong> {{ student.subjects?.join(', ') }}</p>
+    <p><strong>Comments:</strong> {{ student.comments }}</p>
+  </div>
+
+  <p-footer>
+    <button
+      pButton
+      label="Download PDF"
+      icon="pi pi-file-pdf"
+      class="p-button-warning"
+      (click)="downloadPDF()"
+    ></button>
+    <button
+      pButton
+      label="Close"
+      class="p-button-secondary"
+      (click)="visible = false"
+    ></button>
+  </p-footer>
+</p-dialog>

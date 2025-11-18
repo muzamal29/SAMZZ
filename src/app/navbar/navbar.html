@@ -1,0 +1,20 @@
+<p-menubar [model]="items" class="shadow-2 border-round">
+  <!-- App Title -->
+  <ng-template pTemplate="start">
+    <div class="flex align-items-center gap-2 ml-2">
+      <i class="pi pi-graduation-cap text-primary text-xl"></i>
+      <span class="text-xl font-semibold text-primary">School Portal</span>
+    </div>
+  </ng-template>
+
+  <!-- Logout Button -->
+  <ng-template pTemplate="end">
+    <button 
+      pButton 
+      label="Logout" 
+      icon="pi pi-sign-out" 
+      class="p-button-danger p-button-sm mr-2"
+      (click)="onLogout()">
+    </button>
+  </ng-template>
+</p-menubar>

@@ -1,0 +1,130 @@
+
+<form
+  (ngSubmit)="onSave()"
+  class="p-fluid p-4 bg-transparent border-none shadow-none w-full"
+>
+  <!-- Photo Upload -->
+  <div class="field mb-3">
+    <label for="photo" class="font-medium text-900 mb-2 block">Upload Photo</label>
+    <input
+      id="photo"
+      type="file"
+      accept="image/*"
+      (change)="onFileSelect($event)"
+      class="w-full border-round-lg p-2 border border-gray-300"
+    />
+  </div>
+
+  <!-- First Name & Last Name -->
+  <div class="grid">
+    <div class="col-12 md:col-6">
+      <div class="field">
+        <label for="firstname" class="font-medium text-900 mb-2 block">First Name</label>
+        <input
+          id="firstname"
+          type="text"
+          pInputText
+          [(ngModel)]="firstname"
+          name="firstname"
+          placeholder="Enter first name"
+          required
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <div class="col-12 md:col-6">
+      <div class="field">
+        <label for="lastname" class="font-medium text-900 mb-2 block">Last Name</label>
+        <input
+          id="lastname"
+          type="text"
+          pInputText
+          [(ngModel)]="lastname"
+          name="lastname"
+          placeholder="Enter last name"
+          required
+          class="w-full"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Date of Birth -->
+  <div class="field">
+    <label for="dob" class="font-medium text-900 mb-2 block">Date of Birth</label>
+    <input
+      id="dob"
+      type="date"
+      [(ngModel)]="dob"
+      name="dob"
+      required
+      class="w-full border-round-lg p-2 border border-gray-300"
+    />
+  </div>
+
+  <!-- Gender -->
+  <div class="field">
+    <label class="font-medium text-900 mb-2 block">Gender</label>
+    <div class="flex flex-wrap gap-5">
+      <div *ngFor="let g of ['Male','Female','Other']" class="flex align-items-center gap-2">
+        <p-radioButton
+          name="gender"
+          [value]="g"
+          [(ngModel)]="gender"
+          [inputId]="g.toLowerCase()"
+        ></p-radioButton>
+        <label [for]="g.toLowerCase()" class="cursor-pointer">{{ g }}</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subjects -->
+  <div class="field">
+    <label class="font-medium text-900 mb-2 block">Subjects</label>
+    <div class="flex flex-wrap gap-5">
+      <div *ngFor="let sub of ['Math','Science','English']" class="flex align-items-center gap-2">
+        <p-checkbox
+          name="subjects"
+          [value]="sub"
+          [(ngModel)]="selectedSubjects"
+          [inputId]="sub.toLowerCase()"
+        ></p-checkbox>
+        <label [for]="sub.toLowerCase()" class="cursor-pointer">{{ sub }}</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comments -->
+  <div class="field">
+    <label for="comments" class="font-medium text-900 mb-2 block">Comments</label>
+    <textarea
+      id="comments"
+      pInputTextarea
+      [(ngModel)]="comments"
+      name="comments"
+      rows="4"
+      placeholder="Add any remarks here..."
+      class="w-full border-round-lg"
+    ></textarea>
+  </div>
+
+  <!-- Buttons -->
+  <div class="flex justify-content-end gap-3 mt-5">
+    <button
+      pButton
+      label="Cancel"
+      icon="pi pi-times"
+      class="p-button-outlined p-button-secondary"
+      type="button"
+      (click)="onCancel()"
+    ></button>
+    <button
+      pButton
+      label="Save"
+      icon="pi pi-check"
+      class="p-button-success"
+      type="submit"
+    ></button>
+  </div>
+</form>

@@ -1,0 +1,201 @@
+<div class="card p-5 shadow-4 border-round-xl bg-white surface-card">
+  <!-- Header -->
+  <div
+    class="flex justify-content-between align-items-center mb-5 border-bottom-1 surface-border pb-3"
+  >
+    <h2 class="text-green-700 m-0 font-bold tracking-wide">
+      🎓 Student Dashboard
+    </h2>
+
+    <button
+      pButton
+      label="Add Student"
+      icon="pi pi-user-plus"
+      class="p-button-success"
+      (click)="displayAddDialog = true"
+      pTooltip="Add a new student record"
+      tooltipPosition="left"
+    ></button>
+  </div>
+
+  <!-- Student Table -->
+  <div class="overflow-auto border-round-md border border-green-100">
+    <table class="w-full border-collapse">
+      <thead class="bg-green-100 text-green-900">
+        <tr>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">#</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Photo</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">First Name</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Last Name</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">DOB</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Gender</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Subjects</th>
+          <th class="p-3 text-left font-semibold border-bottom-1 surface-border">Comments</th>
+          <th class="p-3 text-center font-semibold border-bottom-1 surface-border w-10rem">
+            Actions
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- ✅ Updated to show backend-paginated data -->
+        <tr
+          *ngFor="let s of empData; let i = index"
+          class="hover:bg-green-50 transition-duration-200 text-gray-700"
+        >
+          <td class="p-3 text-center border-bottom-1 surface-border">
+            {{ (currentPage - 1) * rowsPerPage + i + 1 }}
+          </td>
+
+          <!-- ✅ Show photo -->
+          <td class="p-3 border-bottom-1 surface-border text-center">
+  <img
+    *ngIf="s.photo"
+    [src]="'http://localhost:5000' + s.photo"
+    alt="Student photo"
+    width="92"
+    height="92"
+    class="border-circle shadow-2 object-cover"
+  />
+  <span *ngIf="!s.photo" class="text-gray-400 italic">No photo</span>
+</td>
+
+
+          <td class="p-3 border-bottom-1 surface-border font-medium">
+            {{ s.firstname | titleCase }}
+          </td>
+          <td class="p-3 border-bottom-1 surface-border font-medium">
+            {{ s.lastname | titleCase }}
+          </td>
+          <td class="p-3 border-bottom-1 surface-border">{{ s.dob | date }}</td>
+          <td class="p-3 border-bottom-1 surface-border">{{ s.gender }}</td>
+          <td class="p-3 border-bottom-1 surface-border">
+           {{ formatSubjects(s.subjects) }}
+
+
+          </td>
+          <td class="p-3 border-bottom-1 surface-border">
+            {{ s.comments | titleCase }}
+          </td>
+
+          <!-- ✅ Action buttons -->
+          <td class="p-3 text-center border-bottom-1 surface-border">
+            <div class="flex justify-content-center gap-2">
+              <button
+                pButton
+                icon="pi pi-pencil"
+                class="p-button-rounded p-button-info p-button-sm shadow-1 hover:shadow-3 transition-all"
+                (click)="openEditDialog(s)"
+                pTooltip="Edit this student"
+                tooltipPosition="top"
+              ></button>
+
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-danger p-button-sm shadow-1 hover:shadow-3 transition-all"
+                (click)="delete(s._id)"
+                pTooltip="Delete this student"
+                tooltipPosition="top"
+              ></button>
+
+              <button
+                pButton
+                icon="pi pi-file"
+                class="p-button-rounded p-button-warning p-button-sm shadow-1 hover:shadow-3 transition-all"
+                (click)="openReport(s)"
+                pTooltip="View student report"
+                tooltipPosition="top"
+              ></button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="empData.length === 0">
+          <td colspan="9" class="p-4 text-center text-gray-500 italic">
+            No students found.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ Updated Pagination -->
+  <div
+    class="flex justify-content-center align-items-center mt-4 relative pt-3 border-top-1 surface-border"
+  >
+    <div class="absolute left-0 text-green-700 font-medium text-sm">
+      Showing {{ empData.length }} of {{ totalRecords }} records
+    </div>
+
+    <!-- Backend-driven paginator -->
+    <p-paginator
+      [rows]="rowsPerPage"
+      [totalRecords]="totalRecords"
+      (onPageChange)="onPageChange($event)"
+      class="p-paginator-sm"
+    ></p-paginator>
+  </div>
+</div>
+
+<!-- ✅ Add Student Dialog -->
+<p-dialog
+  [(visible)]="displayAddDialog"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '600px' }"
+  class="p-fluid border-round-lg shadow-3"
+>
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      <i class="pi pi-user-plus text-green-600 text-lg"></i>
+      <span class="font-semibold text-green-700 text-lg">Add Student</span>
+    </div>
+  </ng-template>
+
+  <!-- ✅ Updated Add component emits FormData -->
+  <app-add-student
+    (saveStudent)="handleSave($event)"
+    (cancel)="displayAddDialog = false"
+  ></app-add-student>
+</p-dialog>
+
+<!-- Edit Student Dialog -->
+<p-dialog
+  [(visible)]="displayEditDialog"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{ width: '600px' }"
+  class="p-fluid border-round-lg shadow-3"
+>
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center gap-2">
+      <i class="pi pi-pencil text-green-600 text-lg"></i>
+      <span class="font-semibold text-green-700 text-lg">Edit Student</span>
+    </div>
+  </ng-template>
+
+  <app-edit
+    [student]="selectedStudent"
+    (saveStudent)="handleUpdate($event)"
+    (cancel)="displayEditDialog = false"
+  ></app-edit>
+</p-dialog>
+
+<!-- Student Report Dialog -->
+<app-report
+  [student]="selectedReportStudent"
+  [(visible)]="reportVisible"
+></app-report>
+
+<!-- Confirm Dialog -->
+<p-confirmDialog
+  header="Confirm Deletion"
+  icon="pi pi-exclamation-triangle"
+  acceptLabel="Yes, Delete"
+  rejectLabel="Cancel"
+  acceptButtonStyleClass="p-button-danger"
+  rejectButtonStyleClass="p-button-text"
+></p-confirmDialog>
